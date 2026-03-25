@@ -1,0 +1,76 @@
+.starField {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+  
+  // Ensure the canvas is behind all interactive content
+  // but above the background
+  mix-blend-mode: normal;
+  
+  // Smooth transitions when theme changes
+  transition: opacity 0.3s ease-out;
+  
+  // Respect user's motion preferences
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    
+    // Disable mouse interactions for reduced motion
+    pointer-events: none;
+  }
+  
+  // Performance optimizations
+  will-change: auto;
+  transform: translateZ(0); // Force GPU acceleration
+  
+  // Theme-specific adjustments
+  :global(html[data-theme='dark']) & {
+    opacity: 1;
+  }
+  
+  :global(html[data-theme='light']) & {
+    opacity: 0.8; // Slightly more subtle in light mode
+  }
+  
+  // Responsive behavior
+  @media (max-width: 768px) {
+    // Reduce star density on smaller screens (handled in JS)
+    // This class can be used for mobile-specific adjustments
+  }
+  
+  @media (max-width: 480px) {
+    opacity: 0.6; // Even more subtle on very small screens
+  }
+}
+
+// Animation for fade-in when component mounts
+.starField {
+  animation: starFieldFadeIn 2s ease-out;
+}
+
+@keyframes starFieldFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// Subtle pulse animation for enhanced visual appeal
+// This can be toggled based on user preferences
+.starField.enhanced {
+  animation: starFieldFadeIn 2s ease-out, starFieldPulse 8s ease-in-out infinite;
+}
+
+@keyframes starFieldPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
